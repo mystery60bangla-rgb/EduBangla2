@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBangla - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h2>📚 EduBangla</h2>
+  <p>শিক্ষার্থী ড্যাশবোর্ড</p>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>শিক্ষার্থী ড্যাশবোর্ড</h2>
+    <p>আপনার পড়াশোনা শুরু করুন।</p>
+  </section>
+
+  <section class="profile">
+    <h3>👤 আমার প্রোফাইল</h3>
+    <p>নাম: <span id="studentName">শিক্ষার্থী</span></p>
+    <p>প্ল্যাটফর্ম: EduBangla</p>
+  </section>
+
+  <section class="courses">
+    <h3>📚 আমার বিষয়সমূহ</h3>
+
+    <div class="course">
+      <h4>Electrical Technology</h4>
+      <button onclick="openCourse('Electrical Technology')">পড়াশোনা শুরু</button>
+    </div>
+
+    <div class="course">
+      <h4>Mathematics</h4>
+      <button onclick="openCourse('Mathematics')">পড়াশোনা শুরু</button>
+    </div>
+
+    <div class="course">
+      <h4>Physics</h4>
+      <button onclick="openCourse('Physics')">পড়াশোনা শুরু</button>
+    </div>
+
+    <div class="course">
+      <h4>Chemistry</h4>
+      <button onclick="openCourse('Chemistry')">পড়াশোনা শুরু</button>
+    </div>
+  </section>
+
+  <section class="semester">
+    <h3>🎓 সেমিস্টার নির্বাচন</h3>
+    <div id="semesters"></div>
+  </section>
+
+  <section class="features">
+    <h3>📊 অন্যান্য সুবিধা</h3>
+    <p>PDF নোট</p>
+    <p>MCQ পরীক্ষা</p>
+    <p>পরীক্ষার ফলাফল</p>
+  </section>
+
+  <button onclick="logout()">লগআউট</button>
+
+  <p><a href="index.html">হোম পেজে ফিরে যান</a></p>
+
+</main>
+
+<footer>
+  <p>© 2026 EduBangla</p>
+</footer>
+
+<script>
+function openCourse(subject) {
+  alert(subject + " এর পাঠ শীঘ্রই যুক্ত করা হবে।");
+}
+
+function logout() {
+  localStorage.removeItem("edubangla_user");
+  window.location.href = "login.html";
+}
+
+const student = localStorage.getItem("edubangla_user");
+if (student) {
+  document.getElementById("studentName").textContent = student;
+}
+</script>
+
+</body>
+</html>
