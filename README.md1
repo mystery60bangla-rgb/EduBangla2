@@ -1,0 +1,74 @@
+
+# 📚 EduBangla
+
+### বাংলাদেশের ডিপ্লোমা শিক্ষার্থীদের অনলাইন শিক্ষা প্ল্যাটফর্ম
+
+EduBangla একটি ডিজিটাল শিক্ষা অ্যাপ। এখানে শিক্ষার্থীরা সহজে নোট, বই, MCQ পরীক্ষা এবং সেমিস্টারভিত্তিক পড়াশোনা করতে পারবে।
+
+## 🌟 প্রধান সুবিধা
+
+- শিক্ষার্থী Registration
+- Student Login
+- Student Dashboard
+- Admin Panel
+- ৮টি সেমিস্টারের পড়াশোনা
+- Electrical Technology
+- Mathematics
+- Physics
+- Chemistry
+- PDF Notes
+- Online MCQ Exam
+- Exam Results
+- Student Profile
+
+## 📱 Technology
+
+- HTML5
+- CSS3
+- JavaScript
+- Firebase
+- GitHub Pages
+- Android WebView
+
+## 📂 Project Files
+
+1. index.html
+2. style.css
+3. script.js
+4. login.html
+5. register.html
+6. dashboard.html
+7. admin.html
+8. README.md
+
+## 🎓 Target Students
+
+Diploma in Engineering Students.
+
+## 👨‍💻 Project Owner
+
+EduBangla Admin
+
+## 📅 Project Year
+
+2026
+
+## 🔐 Security
+
+Firebase Authentication এবং Database Security Rules ব্যবহার করে শিক্ষার্থীদের তথ্য সুরক্ষিত রাখা হবে।
+
+## 🚀 Future Features
+
+- Live Classes
+- Video Lessons
+- PDF Books
+- Online Examinations
+- Student Results
+- Premium Courses
+- Admin Management
+- Mobile APK
+
+## Copyright
+
+Copyright © 2026 EduBangla.
+All Rights Reserved.
