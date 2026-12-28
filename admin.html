@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBangla - Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h2>📚 EduBangla</h2>
+  <p>Admin Control Panel</p>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>স্বাগতম, Admin</h2>
+    <p>EduBangla অ্যাপ পরিচালনা করুন।</p>
+  </section>
+
+  <section class="profile">
+    <h3>🔐 Admin Login</h3>
+    <input type="email" id="adminEmail" placeholder="Admin Email">
+    <input type="password" id="adminPassword" placeholder="Password">
+    <button onclick="adminLogin()">Login</button>
+    <p id="adminMessage"></p>
+  </section>
+
+  <section id="adminDashboard" hidden>
+
+    <section class="courses">
+      <h3>📊 অ্যাপ পরিচালনা</h3>
+      <p>শিক্ষার্থী ব্যবস্থাপনা</p>
+      <p>নোট ও PDF ব্যবস্থাপনা</p>
+      <p>MCQ প্রশ্ন ব্যবস্থাপনা</p>
+      <p>ফলাফল ব্যবস্থাপনা</p>
+    </section>
+
+    <section class="profile">
+      <h3>📚 নতুন নোট যুক্ত করুন</h3>
+      <input type="text" id="noteTitle" placeholder="নোটের নাম">
+      <input type="url" id="noteLink" placeholder="PDF লিংক">
+      <button onclick="addNote()">নোট যুক্ত করুন</button>
+      <div id="notes"></div>
+    </section>
+
+    <button onclick="adminLogout()">Logout</button>
+
+  </section>
+
+  <p><a href="index.html">হোম পেজে ফিরে যান</a></p>
+
+</main>
+
+<footer>
+  <p>© 2026 EduBangla</p>
+</footer>
+
+<script>
+function adminLogin() {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  // Demo only: not secure authentication
+  if (email === "admin@edubangla.com" &&
+      password === "demo123") {
+
+    document.getElementById("adminDashboard").hidden = false;
+    document.getElementById("adminMessage").textContent = "Admin Demo Login Successful";
+
+  } else {
+    document.getElementById("adminMessage").textContent =
+      "ভুল তথ্য। আবার চেষ্টা করুন।";
+  }
+}
+
+function addNote() {
+  const title = document.getElementById("noteTitle").value;
+  const link = document.getElementById("noteLink").value;
+
+  if (!title || !link) {
+    alert("নোটের নাম ও PDF লিংক দিন।");
+    return;
+  }
+
+  const item = document.createElement("p");
+  const a = document.createElement("a");
+
+  a.href = link;
+  a.textContent = title;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  item.appendChild(a);
+  document.getElementById("notes").appendChild(item);
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteLink").value = "";
+}
+
+function adminLogout() {
+  document.getElementById("adminDashboard").hidden = true;
+  document.getElementById("adminEmail").value = "";
+  document.getElementById("adminPassword").value = "";
+}
+</script>
+
+</body>
+</html>
