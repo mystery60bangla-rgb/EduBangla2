@@ -3,56 +3,115 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduBangla - Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduBangla Registration</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <header class="header">
   <h2>📚 EduBangla</h2>
   <p>নতুন শিক্ষার্থী অ্যাকাউন্ট তৈরি করুন</p>
 </header>
 
 <main class="container">
+<section class="profile">
+  <h3>📝 রেজিস্ট্রেশন</h3>
 
-  <section class="profile">
-    <h3>📝 রেজিস্ট্রেশন</h3>
+  <form id="registerForm">
+    <input id="name" type="text" placeholder="আপনার পূর্ণ নাম" required>
+    <input id="email" type="email" placeholder="আপনার ইমেইল" required>
+    <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" minlength="6" required>
+    <input id="confirmPassword" type="password" placeholder="পাসওয়ার্ড নিশ্চিত করুন" required>
+    <button id="submitBtn" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+  </form>
 
-    <form id="registerForm">
-
-      <input type="text" id="name"
-        placeholder="আপনার পূর্ণ নাম" required>
-
-      <input type="email" id="email"
-        placeholder="আপনার ইমেইল" required>
-
-      <input type="password" id="password"
-        placeholder="পাসওয়ার্ড তৈরি করুন" minlength="6" required>
-
-      <input type="password" id="confirmPassword"
-        placeholder="পাসওয়ার্ড নিশ্চিত করুন" minlength="6" required>
-
-      <button type="submit">অ্যাকাউন্ট তৈরি করুন</button>
-
-    </form>
-
-    <p id="message"></p>
-
-    <p>আগে থেকেই অ্যাকাউন্ট আছে?
-      <a href="login.html">লগইন করুন</a>
-    </p>
-
-    <p><a href="index.html">হোম পেজে ফিরে যান</a></p>
-
-  </section>
-
+  <p id="message" style="overflow-wrap:anywhere;"></p>
+  <a href="login.html">আগে অ্যাকাউন্ট আছে? লগইন করুন</a>
+  <br><br>
+  <a href="index.html">হোম পেজে ফিরে যান</a>
+</section>
 </main>
 
-<footer>
-  <p>© 2026 EduBangla</p>
-</footer>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
+import {
+  getAuth,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDdckkGO3yGbSR6xRMqXWe6PQICljxn1K0",
+  authDomain: "edubangla2.firebaseapp.com",
+  projectId: "edubangla2",
+  storageBucket: "edubangla2.firebasestorage.app",
+  messagingSenderId: "1037059916268",
+  appId: "1:1037059916268:web:093e12b3a559cb309400c9",
+  measurementId: "G-0Z2WPJPP6N"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    message.textContent = "দুটি পাসওয়ার্ড মিলছে না!";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    message.textContent = "অ্যাকাউন্ট তৈরি হয়েছে!";
+
+    try {
+      await setDoc(doc(db, "students", result.user.uid), {
+        name: name,
+        email: email,
+        role: "student",
+        createdAt: new Date().toISOString()
+      });
+    } catch (dbError) {
+      message.textContent =
+        "অ্যাকাউন্ট তৈরি হয়েছে, তবে শিক্ষার্থীর তথ্য সংরক্ষণ হয়নি: " +
+        dbError.code;
+    }
+
+    setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 2500);
+
+  } catch (error) {
+    message.textContent =
+      "রেজিস্ট্রেশন হয়নি: " + error.code + " — " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
