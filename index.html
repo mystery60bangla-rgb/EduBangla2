@@ -1,1 +1,216 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBangla</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#075985;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:white;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #0001}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px}
+button{background:#0284c7;color:white;border:0;padding:12px 16px;border-radius:8px;margin:5px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sem{background:white;color:#075985;border:1px solid #bae6fd;font-weight:bold;padding:18px 5px}
+.sem.active{background:#075985;color:white}
+.hidden{display:none!important}
+.note{color:#64748b;font-size:13px}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 EduBangla</h1>
+<p>Diploma in Engineering</p>
+<p>Electrical Technology | প্রবিধান ২০২২</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="loginBox">
+<h2>লগইন</h2>
+<input id="email" type="email" placeholder="তোমার ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn">লগইন</button>
+<button id="registerBtn">নতুন অ্যাকাউন্ট তৈরি</button>
+<p id="message"></p>
+</div>
+
+<div id="app" class="hidden">
+<div class="card">
+<h2>স্বাগতম EduBangla-তে</h2>
+<p id="welcome"></p>
+<button id="logoutBtn">লগআউট</button>
+</div>
+
+<div class="card">
+<h2>📚 আট সেমিস্টারের বই</h2>
+<div class="grid" id="semesters"></div>
+</div>
+
+<div class="card">
+<h2 id="subjectTitle">বিষয় নির্বাচন করো</h2>
+<div id="subjects"></div>
+</div>
+
+<div class="card hidden" id="pdfBox">
+<h3 id="pdfTitle"></h3>
+<button id="closePdf">বন্ধ করো</button>
+<iframe id="pdfFrame" style="width:100%;height:65vh"></iframe>
+</div>
+</div>
+</div>
+
+<footer>© EduBangla | শিক্ষা সবার জন্য</footer>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getAuth,signInWithEmailAndPassword,
+createUserWithEmailAndPassword,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+getFirestore,collection,getDocs,addDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyDdckkGO3yGbSR6xRMqXWe6PQICljxnK0",
+authDomain:"edubangla2.firebaseapp.com",
+projectId:"edubangla2",
+storageBucket:"edubangla2.firebasestorage.app",
+messagingSenderId:"1037059916268",
+appId:"1:1037059916268:web:093e12b3a559cb309400c9",
+measurementId:"G-0Z2WPJPP6N"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+
+const semesters=[
+"১ম সেমিস্টার","২য় সেমিস্টার",
+"৩য় সেমিস্টার","৪র্থ সেমিস্টার",
+"৫ম সেমিস্টার","৬ষ্ঠ সেমিস্টার",
+"৭ম সেমিস্টার","৮ম সেমিস্টার"
+];
+
+const semesterBox=document.getElementById("semesters");
+const subjectBox=document.getElementById("subjects");
+
+document.getElementById("loginBtn").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(
+auth,
+document.getElementById("email").value,
+document.getElementById("password").value
+);
+}catch(e){
+document.getElementById("message").textContent=e.message;
+}
+};
+
+document.getElementById("registerBtn").onclick=async()=>{
+try{
+await createUserWithEmailAndPassword(
+auth,
+document.getElementById("email").value,
+document.getElementById("password").value
+);
+}catch(e){
+document.getElementById("message").textContent=e.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+if(user){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+document.getElementById("welcome").textContent=user.email;
+await loadSubjects();
+}else{
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("app").classList.add("hidden");
+}
+});
+
+semesters.forEach((name,index)=>{
+const b=document.createElement("button");
+b.className="sem";
+b.textContent=name;
+b.onclick=()=>{
+document.querySelectorAll(".sem").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+showSubjects(index+1);
+};
+semesterBox.appendChild(b);
+});
+
+let allSubjects=[];
+
+async function loadSubjects(){
+try{
+const snap=await getDocs(collection(db,"subjects"));
+allSubjects=snap.docs.map(d=>({id:d.id,...d.data()}));
+}catch(e){
+subjectBox.textContent="বইয়ের তথ্য লোড হয়নি: "+e.message;
+}
+}
+
+function showSubjects(semester){
+document.getElementById("subjectTitle").textContent=semesters[semester-1];
+subjectBox.innerHTML="";
+
+const list=allSubjects.filter(s=>Number(s.semester)===semester);
+
+if(!list.length){
+subjectBox.textContent="এখনো কোনো বিষয় যোগ করা হয়নি।";
+return;
+}
+
+list.forEach(s=>{
+const div=document.createElement("div");
+div.className="card";
+
+const name=document.createElement("h3");
+name.textContent=s.name;
+
+const code=document.createElement("p");
+code.textContent="বিষয় কোড: "+(s.code||"নেই");
+
+div.append(name,code);
+
+if(s.pdfUrl){
+const btn=document.createElement("button");
+btn.textContent="PDF বই পড়ুন";
+btn.onclick=()=>{
+document.getElementById("pdfTitle").textContent=s.name;
+document.getElementById("pdfFrame").src=s.pdfUrl;
+document.getElementById("pdfBox").classList.remove("hidden");
+};
+div.appendChild(btn);
+}
+
+subjectBox.appendChild(div);
+});
+}
+
+document.getElementById("closePdf").onclick=()=>{
+document.getElementById("pdfFrame").src="";
+document.getElementById("pdfBox").classList.add("hidden");
+};
+</script>
+</body>
+</html>
