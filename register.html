@@ -85,7 +85,9 @@ form.addEventListener("submit", async (e) => {
     const result = await createUserWithEmailAndPassword(
       auth, email, password
     );
+message.textContent = "অ্যাকাউন্ট তৈরি সফল হয়েছে!";
 
+window.location.replace("dashboard.html");
     message.textContent = "অ্যাকাউন্ট তৈরি হয়েছে!";
 
     try {
