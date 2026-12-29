@@ -198,6 +198,91 @@ function showSemester(index){
 }
 
 function openSubject(subject){
+ 
+function openSubject(subject){
+ document.getElementById("subjectSection").style.display="none";
+ document.getElementById("detail").style.display="block";
+
+ document.getElementById("subjectName").textContent=subject[1];
+ document.getElementById("subjectCode").textContent=
+ "বিষয় কোড: "+subject[0];
+
+ const detail=document.getElementById("detail");
+
+ if(subject[0]==="26711"){
+ detail.innerHTML=`
+ <button class="action back" onclick="backToSubjects()">← ফিরে যাও</button>
+ <h2>Basic Electricity</h2>
+ <p>বিষয় কোড: 26711</p>
+
+ <h3>📖 অতি সংক্ষিপ্ত প্রশ্ন ও উত্তর</h3>
+
+ <div class="subject">
+ <b>১. বিদ্যুৎ কী?</b>
+ <p>ইলেকট্রনের প্রবাহ বা চার্জের উপস্থিতি ও প্রবাহজনিত শক্তিকে বিদ্যুৎ বলে।</p>
+ </div>
+
+ <div class="subject">
+ <b>২. কারেন্ট কাকে বলে?</b>
+ <p>একক সময়ে পরিবাহীর মধ্য দিয়ে প্রবাহিত চার্জের পরিমাণকে কারেন্ট বলে।</p>
+ </div>
+
+ <div class="subject">
+ <b>৩. কারেন্টের একক কী?</b>
+ <p>অ্যাম্পিয়ার (A)।</p>
+ </div>
+
+ <div class="subject">
+ <b>৪. ভোল্টেজ কাকে বলে?</b>
+ <p>একক চার্জকে এক বিন্দু থেকে অন্য বিন্দুতে স্থানান্তর করতে প্রয়োজনীয় কাজের পরিমাণকে বিভব পার্থক্য বলে।</p>
+ </div>
+
+ <div class="subject">
+ <b>৫. ভোল্টেজের একক কী?</b>
+ <p>ভোল্ট (V)।</p>
+ </div>
+
+ <div class="subject">
+ <b>৬. রেজিস্ট্যান্স কী?</b>
+ <p>বিদ্যুৎ প্রবাহে বাধা দেওয়ার ধর্মকে রেজিস্ট্যান্স বলে।</p>
+ </div>
+
+ <div class="subject">
+ <b>৭. রেজিস্ট্যান্সের একক কী?</b>
+ <p>ওহম (Ω)।</p>
+ </div>
+
+ <div class="subject">
+ <b>৮. ওহমের সূত্রটি লেখ।</b>
+ <p>V = IR</p>
+ </div>
+
+ <div class="subject">
+ <b>৯. বৈদ্যুতিক ক্ষমতার একক কী?</b>
+ <p>ওয়াট (W)।</p>
+ </div>
+
+ <div class="subject">
+ <b>১০. বৈদ্যুতিক শক্তির বাণিজ্যিক একক কী?</b>
+ <p>কিলোওয়াট-ঘণ্টা (kWh)।</p>
+ </div>
+
+ <h3>📝 আরও প্রশ্ন</h3>
+ <p>পরবর্তী সময়ে প্রতিটি অধ্যায়ের সব অতি সংক্ষিপ্ত প্রশ্ন এখানে যোগ করা হবে।</p>
+ `;
+ }else{
+ detail.innerHTML=`
+ <button class="action back" onclick="backToSubjects()">← ফিরে যাও</button>
+ <h2>${subject[1]}</h2>
+ <p>বিষয় কোড: ${subject[0]}</p>
+ <h3>অতি সংক্ষিপ্ত প্রশ্ন ও উত্তর</h3>
+ <p>এই বইয়ের প্রশ্ন ও উত্তর পর্যায়ক্রমে যোগ করা হবে।</p>
+ `;
+ }
+
+ detail.scrollIntoView({behavior:"smooth"});
+}
+
  document.getElementById("subjectSection").style.display="none";
  document.getElementById("detail").style.display="block";
  document.getElementById("subjectName").textContent=subject[1];
