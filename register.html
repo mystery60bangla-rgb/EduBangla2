@@ -87,7 +87,27 @@
 import {
   auth,
   db,
-  createUserWithEmailAndPassword
+  createUserWithEmailAndPassword 
+  const result = await createUserWithEmailAndPassword(
+  auth, email, password
+);
+
+message.textContent = "অ্যাকাউন্ট সফল হয়েছে! Dashboard খুলছে...";
+
+// Dashboard-এ যাওয়ার আগে Firebase-এ লগইন নিশ্চিত
+if (auth.currentUser) {
+  window.location.replace("./dashboard.html");
+}
+
+// শিক্ষার্থীর তথ্য আলাদাভাবে সংরক্ষণ
+setDoc(doc(db, "students", result.user.uid), {
+  name: name,
+  email: email,
+  role: "student",
+  createdAt: new Date().toISOString()
+}).catch(error => {
+  console.error("Profile save error:", error);
+});
 } from "./firebase.js";
 
 import {
