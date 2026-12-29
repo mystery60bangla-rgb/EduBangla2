@@ -1,1 +1,100 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduBangla Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17233c}
+header{background:#1746a2;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:29px}
+header p{margin-bottom:0}
+main{max-width:850px;margin:auto;padding:18px}
+.welcome,.books{background:white;border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px #0001}
+h2{color:#1746a2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sem{background:white;border:1px solid #dce5f3;padding:20px 8px;border-radius:12px;color:#1746a2;font-size:17px;font-weight:bold}
+.sem:active{background:#e3ecff}
+.books{display:none;margin-top:20px}
+.item{padding:13px 5px;border-bottom:1px solid #eee}
+small{color:#64748b}
+.logout{background:#1746a2;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:16px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 EduBangla</h1>
+<p>শিক্ষার্থীর Dashboard</p>
+</header>
+
+<main>
+<section class="welcome">
+<h2>স্বাগতম EduBangla-তে!</h2>
+<h3 id="name">শিক্ষার্থী</h3>
+<p id="email">তোমার পড়াশোনার নতুন ঠিকানা</p>
+<h2>Electrical Technology</h2>
+<p>ডিপ্লোমা ইন ইঞ্জিনিয়ারিং | প্রবিধান ২০২২</p>
+</section>
+
+<h2>📚 সেমিস্টার নির্বাচন করো</h2>
+<div class="grid">
+<button class="sem" onclick="show(1)">১ম সেমিস্টার</button>
+<button class="sem" onclick="show(2)">২য় সেমিস্টার</button>
+<button class="sem" onclick="show(3)">৩য় সেমিস্টার</button>
+<button class="sem" onclick="show(4)">৪র্থ সেমিস্টার</button>
+<button class="sem" onclick="show(5)">৫ম সেমিস্টার</button>
+<button class="sem" onclick="show(6)">৬ষ্ঠ সেমিস্টার</button>
+<button class="sem" onclick="show(7)">৭ম সেমিস্টার</button>
+<button class="sem" onclick="show(8)">৮ম সেমিস্টার</button>
+</div>
+
+<section class="books" id="books">
+<h2 id="title"></h2>
+<div id="list"></div>
+<small>বই ও অধ্যায়ের বিস্তারিত তথ্য পর্যায়ক্রমে যুক্ত করা হবে।</small>
+</section>
+
+<p style="margin-top:25px">
+<button class="logout" id="logout">লগআউট</button>
+</p>
+</main>
+
+<footer>EduBangla © 2026</footer>
+
+<script>
+function show(n){
+document.getElementById("books").style.display="block";
+document.getElementById("title").innerText=n+"ম সেমিস্টার";
+document.getElementById("list").innerHTML=
+'<div class="item">বিষয় ও বইয়ের তালিকা প্রস্তুত করা হচ্ছে।</div>';
+document.getElementById("books").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+<script type="module">
+import {auth,signOut} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+onAuthStateChanged(auth,user=>{
+if(user){
+document.getElementById("email").innerText=user.email;
+document.getElementById("name").innerText=
+localStorage.getItem("edubangla_user")||"শিক্ষার্থী";
+}else{
+window.location.replace("./login.html");
+}
+});
+
+document.getElementById("logout").onclick=async()=>{
+try{
+await signOut(auth);
+window.location.replace("./login.html");
+}catch(e){alert("লগআউট করা যায়নি");}
+};
+</script>
+</body>
+</html>
+
