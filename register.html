@@ -1,1 +1,140 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBangla - Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef3ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px #0002;
+    }
+    h1 {
+      text-align: center;
+      color: #1746a2;
+    }
+    p { text-align: center; color: #666; }
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: #1746a2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      color: #1746a2;
+      overflow-wrap: anywhere;
+    }
+    a { color: #1746a2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>EduBangla</h1>
+    <p>নতুন অ্যাকাউন্ট তৈরি করুন</p>
+
+    <form id="registerForm">
+      <input id="name" type="text" placeholder="আপনার নাম" required>
+      <input id="email" type="email" placeholder="ইমেইল ঠিকানা" required>
+      <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required>
+      <input id="confirmPassword" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" required>
+      <button id="submitBtn" type="submit">Sign Up</button>
+    </form>
+
+    <div id="message"></div>
+
+    <p>আগে অ্যাকাউন্ট আছে?
+      <a href="./login.html">Login করুন</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import {
+      auth,
+      createUserWithEmailAndPassword
+    } from "./firebase.js";
+
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password.length < 6) {
+        message.textContent = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        message.textContent = "পাসওয়ার্ড দুটি মিলছে না।";
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+
+        localStorage.setItem("edubangla_user", name);
+
+        message.textContent = "সফল! Dashboard খুলছে...";
+        window.location.replace("./dashboard.html");
+
+      } catch (error) {
+        console.error(error);
+
+        const errors = {
+          "auth/email-already-in-use": "এই ইমেইলে অ্যাকাউন্ট আছে। Login করুন।",
+          "auth/invalid-email": "সঠিক ইমেইল লিখুন।",
+          "auth/weak-password": "পাসওয়ার্ড আরও শক্তিশালী করুন।",
+          "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+        };
+
+        message.textContent =
+          errors[error.code] || "সমস্যা হয়েছে: " + error.code;
+
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
