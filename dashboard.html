@@ -1,1 +1,243 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduBangla - Electrical Technology</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17233c}
+header{background:#1746a2;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:28px}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:white;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+h2{color:#1746a2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.sem{background:white;border:1px solid #dce5f3;padding:19px 5px;border-radius:12px;color:#1746a2;font-size:16px;font-weight:bold}
+.sem.active{background:#1746a2;color:white}
+#subjectSection,#detail{display:none}
+.subject{border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+.subject strong{color:#1746a2}
+.subject button{margin-top:10px}
+button{cursor:pointer}
+.action{background:#1746a2;color:white;border:0;padding:11px 15px;border-radius:8px;font-size:15px}
+.back{background:#64748b}
+small,.muted{color:#64748b}
+footer{text-align:center;padding:22px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 EduBangla</h1>
+<p>Electrical Technology | প্রবিধান ২০২২</p>
+</header>
+
+<main>
+<section class="card">
+<h2>স্বাগতম EduBangla-তে!</h2>
+<h3 id="student">শিক্ষার্থী</h3>
+<p id="email">Electrical Technology</p>
+<p>ডিপ্লোমা ইন ইঞ্জিনিয়ারিং</p>
+</section>
+
+<section>
+<h2>📚 সেমিস্টার নির্বাচন করো</h2>
+<div class="grid" id="semesters"></div>
+</section>
+
+<section class="card" id="subjectSection">
+<h2 id="semesterTitle"></h2>
+<p class="muted" id="semesterInfo"></p>
+<div id="subjectList"></div>
+</section>
+
+<section class="card" id="detail">
+<button class="action back" onclick="backToSubjects()">← ফিরে যাও</button>
+<h2 id="subjectName"></h2>
+<p id="subjectCode"></p>
+<hr>
+<h3>📖 বই ও অধ্যায়</h3>
+<p>এই বইয়ের অধ্যায়ভিত্তিক কনটেন্ট পর্যায়ক্রমে যুক্ত করা হবে।</p>
+<div class="subject">📘 অধ্যায়ভিত্তিক নোট <small>শিগগিরই যুক্ত হবে</small></div>
+<div class="subject">📝 প্রশ্ন ও উত্তর <small>শিগগিরই যুক্ত হবে</small></div>
+<div class="subject">📄 PDF নোট <small>শিগগিরই যুক্ত হবে</small></div>
+<div class="subject">✅ MCQ পরীক্ষা <small>শিগগিরই যুক্ত হবে</small></div>
+</section>
+
+<section class="card">
+<button class="action" id="logout">লগআউট</button>
+</section>
+</main>
+
+<footer>EduBangla © 2026</footer>
+
+<script>
+const data = [
+[
+["21011","Engineering Drawing",2,100],
+["25711","Bangla-I",2,100],
+["25712","English-I",2,100],
+["25812","Physical Education & Life Skills Development",1,50],
+["25911","Mathematics-I",4,200],
+["25912","Physics-I",4,200],
+["26711","Basic Electricity",4,200],
+["26712","Electrical Engineering Materials",2,100]
+],
+[
+["25721","Bangla-II",2,100],
+["25722","English-II",2,100],
+["25921","Mathematics-II",4,200],
+["25922","Physics-II",4,200],
+["26721","Electrical Circuits-I",4,200],
+["26722","Electrical Engineering Drawing",3,150],
+["26811","Basic Electronics",3,150]
+],
+[
+["25931","Mathematics-III",4,200],
+["25913","Chemistry",4,200],
+["28511","Computer Office Application",2,100],
+["26731","Electrical Circuits-II",4,200],
+["26732","Electrical Appliances",3,150],
+["26833","Industrial Electronics",4,200]
+],
+[
+["25811","Social Science",2,100],
+["25841","Accounting",2,100],
+["26741","Electrical Installation, Planning and Estimating",4,200],
+["26742","DC Machine",4,200],
+["26743","Electrical Engineering Project-I",2,100],
+["26845","Digital Electronics",4,200],
+["27044","Applied Mechanics",3,150]
+],
+[
+["25851","Principles of Marketing",2,100],
+["25852","Industrial Management",2,100],
+["26751","Generation of Electrical Power",4,200],
+["26752","Electrical & Electronic Measurements-I",3,150],
+["26753","Testing and Maintenance of Electrical Equipment",3,150],
+["26754","Electrical Engineering Project-II",2,100],
+["26853","Microprocessor & Microcontroller",4,200]
+],
+[
+["28567","Programming in C",3,150],
+["26761","AC Machine-I",4,200],
+["26762","Transmission and Distribution of Electrical Power-I",4,200],
+["26763","Electrical & Electronic Measurements-II",3,150],
+["26842","Communication Engineering",3,150],
+["29041","Environmental Studies",3,150]
+],
+[
+["25831","Business Communication",2,100],
+["25853","Innovation & Entrepreneurship",2,100],
+["26771","AC Machine-II",4,200],
+["26772","Transmission and Distribution of Electrical Power-II",4,200],
+["26773","Switch Gear and Protection",4,200],
+["26774","Electrical Engineering Project-III",2,100],
+["26875","Automation Engineering & PLC",4,200]
+],
+[
+["26781","Industrial Attachment & Project Presentation",12,600]
+]
+];
+
+let currentSemester=0;
+
+const semesterNames=[
+"১ম","২য়","৩য়","৪র্থ",
+"৫ম","৬ষ্ঠ","৭ম","৮ম"
+];
+
+const semesterBox=document.getElementById("semesters");
+
+semesterNames.forEach((name,index)=>{
+ const button=document.createElement("button");
+ button.className="sem";
+ button.textContent=name+" সেমিস্টার";
+ button.onclick=()=>showSemester(index);
+ semesterBox.appendChild(button);
+});
+
+function showSemester(index){
+ currentSemester=index;
+ document.getElementById("detail").style.display="none";
+ document.getElementById("subjectSection").style.display="block";
+
+ document.getElementById("semesterTitle").textContent=
+ semesterNames[index]+" সেমিস্টার";
+
+ document.getElementById("semesterInfo").textContent=
+ data[index].length+"টি বিষয় | প্রবিধান ২০২২";
+
+ const list=document.getElementById("subjectList");
+ list.innerHTML="";
+
+ data[index].forEach(subject=>{
+  const div=document.createElement("div");
+  div.className="subject";
+
+  const name=document.createElement("strong");
+  name.textContent=subject[1];
+
+  const info=document.createElement("p");
+  info.textContent="বিষয় কোড: "+subject[0]+
+  " | ক্রেডিট: "+subject[2]+
+  " | পূর্ণমান: "+subject[3];
+
+  const button=document.createElement("button");
+  button.className="action";
+  button.textContent="বই দেখুন";
+  button.onclick=()=>openSubject(subject);
+
+  div.append(name,info,button);
+  list.appendChild(div);
+ });
+
+ document.getElementById("subjectSection").scrollIntoView({behavior:"smooth"});
+}
+
+function openSubject(subject){
+ document.getElementById("subjectSection").style.display="none";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("subjectName").textContent=subject[1];
+ document.getElementById("subjectCode").textContent=
+ "বিষয় কোড: "+subject[0];
+ document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+
+function backToSubjects(){
+ document.getElementById("detail").style.display="none";
+ document.getElementById("subjectSection").style.display="block";
+ document.getElementById("subjectSection").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+<script type="module">
+import {auth,signOut} from "./firebase.js";
+import {onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  document.getElementById("email").textContent=user.email;
+  document.getElementById("student").textContent=
+  localStorage.getItem("edubangla_user")||"শিক্ষার্থী";
+ }else{
+  window.location.replace("./login.html");
+ }
+});
+
+document.getElementById("logout").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  window.location.replace("./login.html");
+ }catch(error){
+  alert("লগআউট করা যায়নি");
+ }
+});
+</script>
+
+</body>
+</html>
+
