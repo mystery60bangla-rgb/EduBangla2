@@ -1,1 +1,184 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBangla Registration</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: sans-serif; }
+.register-box {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+}
+.register-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  margin: 14px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 17px;
+}
+.register-box button {
+  padding: 14px 22px;
+  background: #0758c7;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+}
+#message { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<header class="header">
+<h2>📚 EduBangla</h2>
+<p>নতুন শিক্ষার্থী অ্যাকাউন্ট তৈরি করুন</p>
+</header>
+
+<main class="container">
+<section class="register-box">
+<h2>📝 রেজিস্ট্রেশন</h2>
+
+<form id="registerForm">
+<input id="name" type="text"
+placeholder="আপনার পূর্ণ নাম" required>
+
+<input id="email" type="email"
+placeholder="আপনার ইমেইল" required>
+
+<input id="password" type="password"
+placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"
+minlength="6" required>
+
+<input id="confirmPassword" type="password"
+placeholder="পাসওয়ার্ড নিশ্চিত করুন" required>
+
+<button id="submitBtn" type="submit">
+অ্যাকাউন্ট তৈরি করুন
+</button>
+</form>
+
+<p id="message" aria-live="polite"></p>
+
+<p>আগে অ্যাকাউন্ট আছে?
+<a href="login.html">লগইন করুন</a></p>
+
+<a href="index.html">হোম পেজে ফিরে যান</a>
+</section>
+</main>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDdckkGO3yGbSR6xRMqXWe6PQICljxn1K0",
+  authDomain: "edubangla2.firebaseapp.com",
+  projectId: "edubangla2",
+  storageBucket: "edubangla2.firebasestorage.app",
+  messagingSenderId: "1037059916268",
+  appId: "1:1037059916268:web:093e12b3a559cb309400c9",
+  measurementId: "G-0Z2WPJPP6N"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    message.textContent = "পাসওয়ার্ড দুটি মিলছে না!";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    message.textContent =
+      "অ্যাকাউন্ট তৈরি সফল! Dashboard খুলছে...";
+
+    // শিক্ষার্থীর তথ্য সংরক্ষণ
+    try {
+      await setDoc(doc(db, "students", result.user.uid), {
+        name: name,
+        email: email,
+        role: "student",
+        createdAt: new Date().toISOString()
+      });
+    } catch (dbError) {
+      console.error("Firestore error:", dbError);
+    }
+
+    // সফল অ্যাকাউন্ট তৈরির পর Dashboard
+    window.location.href =
+      "https://mystery60bangla-rgb.github.io/EduBangla2/dashboard.html";
+
+  } catch (error) {
+    console.error(error);
+
+    const errors = {
+      "auth/email-already-in-use":
+        "এই ইমেইল দিয়ে আগে অ্যাকাউন্ট তৈরি হয়েছে। লগইন করুন।",
+      "auth/invalid-email":
+        "সঠিক ইমেইল লিখুন।",
+      "auth/weak-password":
+        "পাসওয়ার্ড আরও শক্তিশালী করুন।",
+      "auth/operation-not-allowed":
+        "Firebase Email/Password চালু করুন।",
+      "auth/network-request-failed":
+        "ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+    };
+
+    message.textContent =
+      errors[error.code] || "সমস্যা: " + error.code;
+
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
