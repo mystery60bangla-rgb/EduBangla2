@@ -1,1 +1,102 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBangla Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+<h2>📚 EduBangla</h2>
+<p>শিক্ষার্থীর Dashboard</p>
+</header>
+
+<main class="container">
+<section class="profile">
+<h2>স্বাগতম EduBangla-তে!</h2>
+<h3 id="studentName">লোড হচ্ছে...</h3>
+<p id="studentEmail"></p>
+
+<h3>📚 তোমার পড়াশোনা</h3>
+<div class="course-card">
+<h3>Electrical Technology</h3>
+<p>ইলেকট্রিক্যাল বিভাগের নোট ও গুরুত্বপূর্ণ প্রশ্ন।</p>
+</div>
+
+<div class="course-card">
+<h3>Mathematics</h3>
+<p>গণিতের প্রয়োজনীয় নোট ও সমাধান।</p>
+</div>
+
+<div class="course-card">
+<h3>Physics</h3>
+<p>পদার্থবিজ্ঞানের পড়াশোনা।</p>
+</div>
+
+<div class="course-card">
+<h3>Chemistry</h3>
+<p>রসায়নের নোট ও প্রশ্ন।</p>
+</div>
+
+<button id="logoutBtn">লগআউট</button>
+<p id="message"></p>
+</section>
+</main>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDdckkGO3yGbSR6xRMqXWe6PQICljxn1K0",
+  authDomain: "edubangla2.firebaseapp.com",
+  projectId: "edubangla2",
+  storageBucket: "edubangla2.firebasestorage.app",
+  messagingSenderId: "1037059916268",
+  appId: "1:1037059916268:web:093e12b3a559cb309400c9",
+  measurementId: "G-0Z2WPJPP6N"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const nameElement = document.getElementById("studentName");
+const emailElement = document.getElementById("studentEmail");
+const message = document.getElementById("message");
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    nameElement.textContent =
+      "স্বাগতম, " + (user.displayName || "শিক্ষার্থী");
+
+    emailElement.textContent = user.email;
+  } else {
+    window.location.replace("login.html");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener(
+  "click", async () => {
+    try {
+      await signOut(auth);
+      window.location.replace("login.html");
+    } catch (error) {
+      message.textContent = "লগআউট সমস্যা: " + error.code;
+    }
+  }
+);
+</script>
+
+</body>
+</html>
+
